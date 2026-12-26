@@ -133,7 +133,7 @@ function renderResults() {
 // ---------- fundraising card ----------
 function drawCard() {
   const c = $("cardCanvas"), g = c.getContext("2d"), W = c.width, H = c.height, img = $("preview");
-  const name = ($("petName").value || "This pet").trim(), shelter = ($("shelter").value || "a local rescue").trim();
+  const name = ($("petName").value || "This pet").trim(), shelter = ($("shelterName").value || "a local rescue").trim();
   const link = ($("donate").value || "").trim();
   g.fillStyle = "#fffaf3"; g.fillRect(0, 0, W, H);
   // photo: cover-crop into the top area
@@ -158,7 +158,7 @@ function drawCard() {
     g.fillText("made free with PawPortrait", 60, H - 50); g.restore();
   }
 }
-["petName", "shelter", "donate"].forEach((id) => $(id).oninput = () => current && drawCard());
+["petName", "shelterName", "donate"].forEach((id) => $(id).oninput = () => current && drawCard());
 
 function download(scale) {
   const src = $("cardCanvas"), c = document.createElement("canvas");
@@ -168,11 +168,11 @@ function download(scale) {
     a.download = `help-${($("petName").value || "pet").toLowerCase().replace(/\W+/g, "-")}.png`; a.click(); }, "image/png");
 }
 $("downloadFree").onclick = () => download(0.6);
-$("unlock").onclick = () => { $("payShelter").textContent = $("shelter").value || "the shelter"; $("payDlg").showModal(); };
+$("unlock").onclick = () => { $("payShelter").textContent = $("shelterName").value || "the shelter"; $("payDlg").showModal(); };
 $("payDlg").onclose = () => {
   const v = $("payDlg").returnValue;
   if (v && v !== "cancel") { paid = true; drawCard(); download(1);
-    $("status").textContent = `Thank you! Simulated payment of $${v} recorded for ${$("shelter").value || "the shelter"}. HD card downloaded.`; }
+    $("status").textContent = `Thank you! Simulated payment of $${v} recorded for ${$("shelterName").value || "the shelter"}. HD card downloaded.`; }
 };
 
 // ---------- shelter queue ----------

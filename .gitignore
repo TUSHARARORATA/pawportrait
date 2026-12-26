@@ -7,3 +7,5 @@ notes/
 *.zip
 .DS_Store
 node_modules/
+media/
+writeup/

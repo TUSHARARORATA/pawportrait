@@ -3,7 +3,8 @@
 **Better photos, more funding for rescue pets.** Built for the PetFinder.my *AI Fur Good* hackathon on Kaggle.
 
 Live demo: https://tushararorata.github.io/pawportrait/  
-Training notebook (public): https://www.kaggle.com/code/tushararora10/pawportrait-photo-coach-and-needs-a-boost-models
+Training notebook (public): https://www.kaggle.com/code/tushararora10/pawportrait-photo-coach-and-needs-a-boost-models  
+Demo video (2 min): https://youtu.be/i88SrHLq5XM
 
 PawPortrait is a free photo coach for shelters and rescuers. Upload a pet photo and a small AI model, running entirely in your browser, will:
 

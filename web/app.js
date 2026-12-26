@@ -140,11 +140,18 @@ function drawCard() {
   const ph = 860, s = Math.max(W / img.naturalWidth, ph / img.naturalHeight);
   const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
   g.save(); g.beginPath(); g.rect(0, 0, W, ph); g.clip(); g.drawImage(img, (W - dw) / 2, (ph - dh) / 2, dw, dh); g.restore();
-  g.fillStyle = "#2b2118"; g.font = "bold 84px system-ui, sans-serif"; g.fillText(`Help ${name}`, 60, ph + 110);
-  g.font = "40px system-ui, sans-serif"; g.fillStyle = "#7a6a5c";
-  g.fillText(`Every donation feeds and treats rescue pets`, 60, ph + 175);
-  g.fillText(`at ${shelter}.`, 60, ph + 225);
-  g.fillStyle = "#e0662f"; g.font = "bold 44px system-ui, sans-serif"; g.fillText("Scan to donate →", 60, ph + 330);
+  // text column stops short of the QR code (300 px + white margin) when there is one
+  const textW = link ? W - 60 - 324 - 60 - 24 : W - 120;
+  let fs = 84; g.font = `bold ${fs}px system-ui, sans-serif`;
+  while (fs > 48 && g.measureText(`Help ${name}`).width > W - 120) { fs -= 4; g.font = `bold ${fs}px system-ui, sans-serif`; }
+  g.fillStyle = "#2b2118"; g.fillText(`Help ${name}`, 60, ph + 110);
+  g.font = "38px system-ui, sans-serif"; g.fillStyle = "#7a6a5c";
+  const words = `Every donation feeds and treats rescue pets at ${shelter}.`.split(" "), lines = [];
+  for (const w of words) { const t = lines.length ? lines[lines.length - 1] + " " + w : w;
+    if (lines.length && g.measureText(t).width <= textW) lines[lines.length - 1] = t; else lines.push(w); }
+  lines.slice(0, 3).forEach((l, i) => g.fillText(l, 60, ph + 172 + i * 48));
+  g.fillStyle = "#e0662f"; g.font = "bold 44px system-ui, sans-serif";
+  g.fillText(link ? "Scan to donate →" : "Ask us how to help", 60, ph + 340);
   if (link) {
     const qr = qrcode(0, "M"); qr.addData(link); qr.make();
     const n = qr.getModuleCount(), size = 300, cell = size / n, x0 = W - size - 60, y0 = H - size - 60;

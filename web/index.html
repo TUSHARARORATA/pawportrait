@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawPortrait: better photos, more funding for rescue pets</title>
+<meta name="description" content="A free in-browser photo coach that turns a rescue pet's photo into a shareable fundraising card.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🐾 <b>PawPortrait</b></div>
+  <nav>
+    <button class="tab active" data-tab="coach">Photo coach</button>
+    <button class="tab" data-tab="shelter">Shelter queue</button>
+    <button class="tab" data-tab="about">How it works &amp; costs</button>
+  </nav>
+</header>
+
+<main>
+<section id="coach" class="panel active">
+  <div class="intro">
+    <h1>Turn one pet photo into a fundraising card</h1>
+    <p>Upload a photo of a rescue pet. A small AI model <b>running on your own device</b> scores the photo,
+      tells you how to improve it, and makes a card that links straight to the shelter's donation page.
+      Your photo never leaves your browser.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden>
+        <img id="preview" alt="" hidden>
+        <span id="dropText">📷 Tap to choose a photo, or drop it here</span>
+      </label>
+      <div class="row">
+        <input id="petName" placeholder="Pet's name (e.g. Milo)" maxlength="24">
+        <input id="shelter" placeholder="Shelter or rescuer name" maxlength="40">
+      </div>
+      <input id="donate" placeholder="Donation link (e.g. https://your-shelter.org/donate)" maxlength="200">
+      <button id="analyse" class="primary" disabled>Analyse photo</button>
+      <p id="status" class="muted"></p>
+    </div>
+
+    <div class="card" id="results" hidden>
+      <h2>Photo score</h2>
+      <div class="score"><span id="pct">–</span><small>better than this share of shelter photos</small></div>
+      <div class="meter"><div id="pctBar"></div></div>
+      <p class="muted" id="riskLine"></p>
+      <h3>How to improve it</h3>
+      <ul id="tips"></ul>
+      <details><summary>What the model sees</summary><table id="flagTable"></table>
+        <p class="muted small">Honest note: the photo model is a weak guide, not an oracle. See "How it works" for the measured accuracy.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="card" id="cardBox" hidden>
+    <h2>Your fundraising card</h2>
+    <div class="cardwrap"><canvas id="cardCanvas" width="1080" height="1350"></canvas></div>
+    <div class="row">
+      <button id="downloadFree">Download free card (with watermark)</button>
+      <button id="unlock" class="primary">Unlock HD card: pay what you want</button>
+    </div>
+    <p class="muted small">Free cards carry a small PawPortrait mark. HD unlocks fund the shelter you name. Payments in this demo are <b>simulated</b>: no real money moves.</p>
+  </div>
+</section>
+
+<section id="shelter" class="panel">
+  <h1>Needs-a-boost queue</h1>
+  <p>For shelters: pets ranked by the model's estimated risk of waiting more than 100 days, so volunteers make cards for them first.
+    Demo pets come from the PetFinder.my Adoption Prediction starter dataset (credit: PetFinder.my). The pets shown were
+    <b>held out</b> of model training.</p>
+  <p class="muted" id="queueStats"></p>
+  <div id="queue" class="queue"></div>
+</section>
+
+<section id="about" class="panel">
+  <h1>How it works</h1>
+  <ol>
+    <li><b>On-device AI.</b> CLIP ViT-B/32 (MIT licence, int8 ONNX, about 89 MB, downloaded once and cached) turns the photo into an embedding in your browser with onnxruntime-web.</li>
+    <li><b>Small trained heads</b> (linear/logistic, trained in our public Kaggle notebook) predict photo appeal (Pawpularity), 12 composition flags, and the risk of a slow adoption.</li>
+    <li><b>Tips</b> come from the composition flags: get closer, show the eyes, avoid blur, remove text overlays.</li>
+    <li><b>Cards</b> are drawn on a canvas with a QR code to the shelter's donation link.</li>
+  </ol>
+  <h2>Measured accuracy (5-fold cross-validation)</h2>
+  <div id="metrics" class="muted">Loading metrics…</div>
+  <h2>Who pays, and what it costs</h2>
+  <div id="costs"></div>
+</section>
+</main>
+
+<dialog id="payDlg">
+  <form method="dialog">
+    <h2>Pay what you want</h2>
+    <p>Choose an amount. 100% goes to <b id="payShelter">the shelter</b> (simulated checkout, demo only).</p>
+    <div class="row amounts">
+      <button value="1">$1</button><button value="3" class="primary">$3</button><button value="5">$5</button>
+    </div>
+    <p class="muted small">No real payment is taken in this demo.</p>
+    <button value="cancel">Cancel</button>
+  </form>
+</dialog>
+
+<footer>Pet data and demo photos: PetFinder.my starter datasets, used with credit. Code: MIT. Built for the PetFinder.my AI Fur Good hackathon.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

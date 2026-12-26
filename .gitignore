@@ -1,0 +1,9 @@
+notes/
+.env
+.env.*
+*.npy
+*.onnx
+*.csv
+*.zip
+.DS_Store
+node_modules/

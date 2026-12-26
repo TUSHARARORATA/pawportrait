@@ -1,0 +1,146 @@
+{
+  "n_pawpularity": 9912,
+  "n_adoption_with_photo": 14652,
+  "appeal": {
+    "rmse": 18.012,
+    "rmse_mean_baseline": 20.592,
+    "spearman": 0.438,
+    "ridge_alpha": 3
+  },
+  "flags": {
+    "Subject Focus": {
+      "auc": 0.925,
+      "prevalence": 0.028
+    },
+    "Eyes": {
+      "auc": 0.852,
+      "prevalence": 0.773
+    },
+    "Face": {
+      "auc": 0.9,
+      "prevalence": 0.904
+    },
+    "Near": {
+      "auc": 0.94,
+      "prevalence": 0.862
+    },
+    "Action": {
+      "auc": 0.878,
+      "prevalence": 0.01
+    },
+    "Accessory": {
+      "auc": 0.927,
+      "prevalence": 0.068
+    },
+    "Group": {
+      "auc": 0.976,
+      "prevalence": 0.129
+    },
+    "Collage": {
+      "auc": 0.991,
+      "prevalence": 0.05
+    },
+    "Human": {
+      "auc": 0.976,
+      "prevalence": 0.166
+    },
+    "Occlusion": {
+      "auc": 0.959,
+      "prevalence": 0.172
+    },
+    "Info": {
+      "auc": 0.967,
+      "prevalence": 0.061
+    },
+    "Blur": {
+      "auc": 0.837,
+      "prevalence": 0.07
+    }
+  },
+  "flag_effect_on_pawpularity": {
+    "Subject Focus": -1.24,
+    "Eyes": -0.33,
+    "Face": 0.56,
+    "Near": 0.06,
+    "Action": -0.28,
+    "Accessory": 1.09,
+    "Group": 1.01,
+    "Collage": 0.16,
+    "Human": 0.22,
+    "Occlusion": 0.11,
+    "Info": -0.41,
+    "Blur": -1.89
+  },
+  "appeal_error_by_flag": {
+    "Subject Focus": {
+      "rmse_flag1": 18.763955453251967,
+      "rmse_flag0": 17.989916387876352
+    },
+    "Eyes": {
+      "rmse_flag1": 17.71071349777156,
+      "rmse_flag0": 18.998970276656273
+    },
+    "Face": {
+      "rmse_flag1": 17.85627541090972,
+      "rmse_flag0": 19.414231189960205
+    },
+    "Near": {
+      "rmse_flag1": 18.048350528651827,
+      "rmse_flag0": 17.782312779859556
+    },
+    "Action": {
+      "rmse_flag1": 18.83789629452895,
+      "rmse_flag0": 18.00323264492894
+    },
+    "Accessory": {
+      "rmse_flag1": 18.277115140369293,
+      "rmse_flag0": 17.992309220573723
+    },
+    "Group": {
+      "rmse_flag1": 18.281925628655735,
+      "rmse_flag0": 17.97128046271823
+    },
+    "Collage": {
+      "rmse_flag1": 18.26577008599497,
+      "rmse_flag0": 17.998395152376716
+    },
+    "Human": {
+      "rmse_flag1": 18.175446499559204,
+      "rmse_flag0": 17.978940037231993
+    },
+    "Occlusion": {
+      "rmse_flag1": 17.728901571667077,
+      "rmse_flag0": 18.069968709614493
+    },
+    "Info": {
+      "rmse_flag1": 18.422683330756314,
+      "rmse_flag0": 17.984628150019702
+    },
+    "Blur": {
+      "rmse_flag1": 17.684680396407536,
+      "rmse_flag0": 18.036296434239137
+    }
+  },
+  "slow_adoption": {
+    "prior": {
+      "auc": 0.5,
+      "brier": 0.198
+    },
+    "photo_only": {
+      "auc": 0.715,
+      "brier": 0.175,
+      "top10pct_lift": 2.11
+    },
+    "profile_only": {
+      "auc": 0.671,
+      "brier": 0.186,
+      "top10pct_lift": 1.61
+    },
+    "photo_plus_profile": {
+      "auc": 0.743,
+      "brier": 0.1691,
+      "top10pct_lift": 2.24
+    }
+  },
+  "slow_base_rate": 0.272
+}
